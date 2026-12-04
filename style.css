@@ -88,7 +88,6 @@ button:hover {
 .strength-bar {
     height: 100%;
     width: 0%;
-    background-color: #f85149;
     transition: width 0.25s ease, background-color 0.25s ease;
 }
 
@@ -124,6 +123,52 @@ button:hover {
     color: #e6edf3;
 }
 
+.section-subtitle {
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    margin: 20px 0 10px;
+    font-weight: 600;
+}
+
+.scenarios-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.scenario-item {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.scenario-item strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #e6edf3;
+}
+
+.scenario-item small {
+    display: block;
+    font-size: 0.75rem;
+    color: #8b949e;
+    margin-top: 2px;
+}
+
+.scenario-time {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #8b949e;
+    text-align: right;
+    white-space: nowrap;
+}
+
 .warnings-list {
     list-style: none;
     font-size: 0.85rem;
@@ -132,4 +177,39 @@ button:hover {
 
 .warnings-list li {
     margin-top: 6px;
+}
+
+
+/* Classes semânticas de estado */
+
+.text-weak {
+    color: #f85149;
+}
+
+.text-medium {
+    color: #d29922;
+}
+
+.text-strong {
+    color: #58a6ff;
+}
+
+.text-very-strong {
+    color: #2ea043;
+}
+
+.bg-weak {
+    background-color: #f85149;
+}
+
+.bg-medium {
+    background-color: #d29922;
+}
+
+.bg-strong {
+    background-color: #58a6ff;
+}
+
+.bg-very-strong {
+    background-color: #2ea043;
 }

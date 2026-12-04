@@ -38,14 +38,62 @@
                     <span>Combinações</span>
                     <strong id="combinations-value">0</strong>
                 </div>
-                <div class="metric-card">
-                    <span>Ataque Online (1k/s)</span>
-                    <strong id="online-time">-</strong>
+            </div>
+
+            <h2 class="section-subtitle">Tempo estimado por cenário de ataque</h2>
+            <div class="scenarios-list">
+                <div class="scenario-item">
+                    <div>
+                        <strong>Ataque Online (API / Login Web)</strong>
+                        <small>1.000 tentativas/s (com rate-limit baixo)</small>
+                    </div>
+                    <span id="time-online" class="scenario-time">-</span>
                 </div>
-                <div class="metric-card">
-                    <span>GPU Offline (100B/s)</span>
-                    <strong id="offline-time">-</strong>
+
+                <div class="scenario-item">
+                    <div>
+                        <strong>MD5 / NTLM (Cluster GPU Offline)</strong>
+                        <small>~100 bilhões hashes/s (sem salt / legado)</small>
+                    </div>
+                    <span id="time-md5" class="scenario-time">-</span>
                 </div>
+
+                <div class="scenario-item">
+                    <div>
+                        <strong>SHA-256 (Cluster GPU Offline)</strong>
+                        <small>~10 bilhões hashes/s (rápido, não ideal para senhas)</small>
+                    </div>
+                    <span id="time-sha256" class="scenario-time">-</span>
+                </div>
+
+                <div class="scenario-item">
+                    <div>
+                        <strong>bcrypt (Custo 10–12)</strong>
+                        <small>~100 mil hashes/s (resistente a GPU)</small>
+                    </div>
+                    <span id="time-bcrypt" class="scenario-time">-</span>
+                </div>
+
+                <div class="scenario-item">
+                    <div>
+                        <strong>Argon2id (Padrão OWASP)</strong>
+                        <small>~10 mil hashes/s (memory-hard, resistente a GPU/ASIC)</small>
+                    </div>
+                    <span id="time-argon2" class="scenario-time">-</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <span>Combinações</span>
+                <strong id="combinations-value">0</strong>
+            </div>
+            <div class="metric-card">
+                <span>Ataque Online (1k/s)</span>
+                <strong id="online-time">-</strong>
+            </div>
+            <div class="metric-card">
+                <span>GPU Offline (100B/s)</span>
+                <strong id="offline-time">-</strong>
+            </div>
             </div>
 
             <ul id="warnings-list" class="warnings-list"></ul>

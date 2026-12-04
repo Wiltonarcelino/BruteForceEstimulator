@@ -5,31 +5,35 @@ const strengthBar = document.getElementById('strength-bar');
 const strengthLabel = document.getElementById('strength-label');
 const entropyValue = document.getElementById('entropy-value');
 const combinationsValue = document.getElementById('combinations-value');
-const onlineTime = document.getElementById('online-time');
-const offlineTime = document.getElementById('offline-time');
 const warningsList = document.getElementById('warnings-list');
+
+const attackRates = {
+    online: { element: document.getElementById('time-online'), rate: 1e3 }, // 1.000/s
+    md5: { element: document.getElementById('time-md5'), rate: 1e11 }, // 100 bilhões/s
+    sha256: { element: document.getElementById('time-sha256'), rate: 1e10 }, // 10 bilhões/s
+    bcrypt: { element: document.getElementById('time-bcrypt'), rate: 1e5 }, // 100 mil/s
+    argon2: { element: document.getElementById('time-argon2'), rate: 1e4 } // 10 mil/s
+};
 
 // 2. Botão de Mostrar / Ocultar senha
 toggleBtn.addEventListener('click', () => {
     const isPassword = passwordInput.type === 'password';
     passwordInput.type = isPassword ? 'text' : 'password';
     toggleBtn.textContent = isPassword ? 'Ocultar' : 'Mostrar';
-}); // 3. Calcula o tamanho do universo de caracteres (R) e a entropia em bits
+});
+
+// 3. Calcula o tamanho do universo de caracteres (R) e a entropia em bits
 function calculateEntropy(password) {
     if (!password) return { entropy: 0, combinations: 0, poolSize: 0 };
 
     let poolSize = 0;
 
-    // Verifica cada conjunto de caracteres via Regex
     if (/[a-z]/.test(password)) poolSize += 26; // Minúsculas
     if (/[A-Z]/.test(password)) poolSize += 26; // Maiúsculas
     if (/[0-9]/.test(password)) poolSize += 10; // Números
     if (/[^a-zA-Z0-9]/.test(password)) poolSize += 32; // Símbolos e espaços
 
-    // E = L * log2(R)
     const entropy = password.length * Math.log2(poolSize);
-
-    // Total de combinações possíveis = R^L
     const combinations = Math.pow(poolSize, password.length);
 
     return { entropy, combinations, poolSize };
@@ -39,11 +43,12 @@ function calculateEntropy(password) {
 function formatCombinations(num) {
     if (num === 0) return '0';
     if (num < 1e6) return num.toLocaleString('pt-BR');
-    // Para valores muito altos, usa notação científica legível (ex: 4.52 × 10^18)
     const exp = Math.floor(Math.log10(num));
     const mantissa = (num / Math.pow(10, exp)).toFixed(2);
     return `${mantissa} × 10^${exp}`;
-} // 5. Converte segundos em uma unidade de tempo legível
+}
+
+// 5. Converte segundos em uma unidade de tempo legível
 function formatTime(seconds) {
     if (seconds < 1) return 'Instantâneo';
     if (seconds < 60) return `${Math.round(seconds)} segundos`;
@@ -93,47 +98,56 @@ passwordInput.addEventListener('input', () => {
 
     if (!password) {
         strengthBar.style.width = '0%';
+        strengthBar.className = 'strength-bar';
         strengthLabel.textContent = 'Aguardando entrada...';
         entropyValue.textContent = '0 bits';
         combinationsValue.textContent = '0';
-        onlineTime.textContent = '-';
-        offlineTime.textContent = '-';
+        Object.values(attackRates).forEach(item => {
+            item.element.textContent = '-';
+            item.element.className = 'scenario-time';
+        });
         warningsList.innerHTML = '';
         return;
     }
 
     const { entropy, combinations } = calculateEntropy(password);
 
-    // Exibe entropia e combinações
     entropyValue.textContent = `${entropy.toFixed(1)} bits`;
     combinationsValue.textContent = formatCombinations(combinations);
 
-    // Calcula tempo médio de quebra (metade do espaço de busca: combinations / 2)
+    // Calcula e preenche o tempo médio para cada cenário de hash
     const halfSpace = combinations / 2;
-    const ONLINE_RATE = 1000; // 1.000 tentativas/s (ataque web sem bloqueio)
-    const OFFLINE_GPU_RATE = 1e11; // 100 bilhões tentativas/s (hash rápido vazado em GPU)
+    Object.values(attackRates).forEach(({ element, rate }) => {
+        const seconds = halfSpace / rate;
+        element.textContent = formatTime(seconds);
 
-    onlineTime.textContent = formatTime(halfSpace / ONLINE_RATE);
-    offlineTime.textContent = formatTime(halfSpace / OFFLINE_GPU_RATE);
+        let textState = 'text-medium';
+        if (seconds < 86400) {
+            textState = 'text-weak';
+        } else if (seconds > 86400 * 365.25 * 100) {
+            textState = 'text-very-strong';
+        }
+        element.className = `scenario-time ${textState}`;
+    });
 
-    // Atualiza barra visual e classificação
-    let width = Math.min((entropy / 100) * 100, 100);
-    let color = '#f85149'; // Vermelho
+    // Atualiza barra visual e classificação via classes CSS
+    const width = Math.min((entropy / 100) * 100, 100);
+    let stateClass = 'bg-weak';
     let label = 'Muito fraca';
 
     if (entropy >= 80) {
-        color = '#2ea043'; // Verde
+        stateClass = 'bg-very-strong';
         label = 'Muito forte';
     } else if (entropy >= 60) {
-        color = '#58a6ff'; // Azul
+        stateClass = 'bg-strong';
         label = 'Forte';
     } else if (entropy >= 40) {
-        color = '#d29922'; // Amarelo
+        stateClass = 'bg-medium';
         label = 'Razoável';
     }
 
     strengthBar.style.width = `${width}%`;
-    strengthBar.style.backgroundColor = color;
+    strengthBar.className = `strength-bar ${stateClass}`;
     strengthLabel.textContent = `Classificação: ${label}`;
 
     // Renderiza alertas de padrões fracos
