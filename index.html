@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PassEntropy — Analisador de Força e Entropia</title>
+    <title>BruteForceEstimulator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main class="container">
         <header>
-            <h1>PassEntropy</h1>
+            <h1>BruteForceEstimulator</h1>
             <p>Análise de entropia e estimativa de quebra por força bruta (100% offline).</p>
         </header>
 
@@ -31,11 +31,15 @@
 
             <div class="metrics-grid">
                 <div class="metric-card">
-                    <span>Entropia</span>
+                    <span>Entropia Efetiva</span>
                     <strong id="entropy-value">0 bits</strong>
                 </div>
                 <div class="metric-card">
-                    <span>Combinações</span>
+                    <span>Entropia Bruta</span>
+                    <strong id="raw-entropy-value">0 bits</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Combinações Reais</span>
                     <strong id="combinations-value">0</strong>
                 </div>
             </div>
