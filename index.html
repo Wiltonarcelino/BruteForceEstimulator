@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BruteForceEstimulator</title>
+    <title>BruteForceEstimulator — Analisador de Entropia e Força de Senhas</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,7 +12,8 @@
     <main class="container">
         <header>
             <h1>BruteForceEstimulator</h1>
-            <p>Análise de entropia e estimativa de quebra por força bruta (100% offline).</p>
+            <p>Simulador de quebra por força bruta e ataque de dicionário real.</p>
+            <div id="wordlist-status" class="wordlist-badge">Carregando wordlists reais (SecLists + PT-BR)...</div>
         </header>
 
         <section class="input-section">
@@ -85,19 +86,6 @@
                     </div>
                     <span id="time-argon2" class="scenario-time">-</span>
                 </div>
-            </div>
-            <div class="metric-card">
-                <span>Combinações</span>
-                <strong id="combinations-value">0</strong>
-            </div>
-            <div class="metric-card">
-                <span>Ataque Online (1k/s)</span>
-                <strong id="online-time">-</strong>
-            </div>
-            <div class="metric-card">
-                <span>GPU Offline (100B/s)</span>
-                <strong id="offline-time">-</strong>
-            </div>
             </div>
 
             <ul id="warnings-list" class="warnings-list"></ul>
