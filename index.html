@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassEntropy — Analisador de Força e Entropia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <h1>PassEntropy</h1>
+            <p>Análise de entropia e estimativa de quebra por força bruta (100% offline).</p>
+        </header>
+
+        <section class="input-section">
+            <label for="password-input">Digite uma senha para testar:</label>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="Ex: C@feComLeite2026!" autocomplete="off">
+                <button type="button" id="toggle-visibility">Mostrar</button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="strength-bar-container">
+                <div id="strength-bar" class="strength-bar"></div>
+            </div>
+            <p id="strength-label">Aguardando entrada...</p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span>Entropia</span>
+                    <strong id="entropy-value">0 bits</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Combinações</span>
+                    <strong id="combinations-value">0</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Ataque Online (1k/s)</span>
+                    <strong id="online-time">-</strong>
+                </div>
+                <div class="metric-card">
+                    <span>GPU Offline (100B/s)</span>
+                    <strong id="offline-time">-</strong>
+                </div>
+            </div>
+
+            <ul id="warnings-list" class="warnings-list"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
