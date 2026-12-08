@@ -10,9 +10,9 @@ O **BruteForceEstimulator** é um analisador de entropia efetiva e simulador de 
 
 **Acesso online (GitHub Pages):** [https://wiltonarcelino.github.io/BruteForceEstimulator/](https://wiltonarcelino.github.io/BruteForceEstimulator/)
 
-![Demonstração BruteForceEstimulator](assets/demo.png)
-
----
+<p align="center">
+  <img src="assets/demo.png" alt="Demonstração BruteForceEstimulator" width="400">
+</p>
 
 ## Arquitetura e Funcionalidades
 
@@ -56,4 +56,4 @@ BruteForceEstimulator
 
 ## Licença
 
-Este projeto está licenciado sob a [Licença MIT](./LICENSE).
+Este projeto está licenciado sob a [Licença MIT](https://github.com/Wiltonarcelino/BruteForceEstimulator?tab=MIT-1-ov-file).
